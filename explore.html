@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore!</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            text-align: left;
+        }
+
+        .page-header {
+            max-width: 1200px;
+            margin: 0 auto 32px;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            margin: 0 0 8px;
+            text-align: center;
+        }
+
+        .colourful {
+            animation: colorchange 8s infinite;
+        }
+
+        @keyframes colorchange {
+            0%, 100% { color: #0D5EAF; }
+            25% { color: #9D2235; }
+            50% { color: #FDDA24; }
+            75% { color: #000091; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .colourful {
+                animation: none;
+            }
+        }
+
+        .page-header-wave {
+            display: block;
+            width: 100%;
+            height: 20px;
+        }
+
+        .category > .page-header-wave {
+            margin-bottom: 20px;
+        }
+
+        .explorer {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: transparent;
+        }
+
+        .page-navigation {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            max-width: 1200px;
+            margin: 0 auto 60px;
+        }
+
+        .page-navigation .button {
+            margin-top: 0;
+        }
+
+        .category {
+            margin: 0 0 32px;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .category h2 {
+            margin: 0 0 8px;
+            padding: 16px;
+            border-radius: 8px;
+            background: var(--category-color);
+            color: #fff;
+            text-align: center;
+        }
+
+        .category-description {
+            min-height: 1.5em;
+            margin: 0 0 20px;
+        }
+
+        .category-approaching {
+            --category-color: #276749;
+        }
+
+        .category-research-space {
+            --category-color: #315a91;
+        }
+
+        .category-withdrawing {
+            --category-color: #98522d;
+        }
+
+        .topic-list {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            align-items: start;
+            gap: 16px;
+        }
+
+        .topic,
+        .country,
+        .subsection {
+            min-width: 0;
+            border: 1px solid #b8c5c6;
+            border-radius: 8px;
+            background: #fff;
+        }
+
+        .topic > summary {
+            padding: 14px;
+            background: #e8f4f3;
+            border-radius: 8px;
+        }
+
+        .topic > summary h3 {
+            display: inline;
+            margin: 0;
+            color: #db9119;
+        }
+
+        .topic-content {
+            display: grid;
+            gap: 10px;
+            padding: 12px;
+        }
+
+        .country > summary,
+        .subsection > summary {
+            padding: 10px;
+            font-weight: 700;
+        }
+
+        .country-content {
+            display: grid;
+            gap: 8px;
+            padding: 0 10px 10px;
+        }
+
+        .text-entry {
+            display: grid;
+            gap: 6px;
+            padding: 0 10px 10px;
+        }
+
+        .text-entry label {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .text-entry textarea {
+            box-sizing: border-box;
+            width: 100%;
+            min-height: 100px;
+            padding: 10px;
+            border: 1px solid #87999a;
+            border-radius: 6px;
+            font: inherit;
+            resize: vertical;
+        }
+
+        .iconography-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            padding: 0 10px 10px;
+        }
+
+        .iconography-entry {
+            min-width: 0;
+            margin: 0;
+            padding: 10px;
+            border: 1px solid #b8c5c6;
+            border-radius: 6px;
+        }
+
+        .image-placeholder {
+            display: grid;
+            aspect-ratio: 4 / 3;
+            place-items: center;
+            margin-bottom: 10px;
+            border: 1px dashed #87999a;
+            border-radius: 4px;
+            background: #f2f7f7;
+            color: #435657;
+            text-align: center;
+        }
+
+        .iconography-entry label {
+            display: grid;
+            gap: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .iconography-entry textarea {
+            box-sizing: border-box;
+            width: 100%;
+            min-height: 80px;
+            padding: 10px;
+            border: 1px solid #87999a;
+            border-radius: 6px;
+            font: inherit;
+            resize: vertical;
+        }
+
+        @media (max-width: 760px) {
+            .topic-list {
+                grid-template-columns: 1fr;
+            }
+
+            .category {
+                padding: 12px;
+            }
+
+            .iconography-gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="page-header">
+        <h1 class="colourful">Explore!</h1>
+        <svg class="page-header-wave" viewBox="0 0 1200 20" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 10 C75 0 125 20 200 10 S325 0 400 10 S525 20 600 10 S725 0 800 10 S925 20 1000 10 S1125 0 1200 10" fill="none" stroke="#23c0dc" stroke-width="5" />
+        </svg>
+    </header>
+    <main class="container explorer" id="explorer"></main>
+    <footer class="page-navigation">
+        <a class="button" href="synthesis.html">See Synthesis</a>
+        <a class="button" href="index.html">Return Home</a>
+    </footer>
+    <script>
+        const categories = [
+            {
+                title: "Approaching the Field",
+                className: "category-approaching",
+                topics: [
+                    "Anthropological traditions",
+                    "Nature of Projects",
+                    "Research Teams"
+                ]
+            },
+            {
+                title: "Creating Research Space",
+                className: "category-research-space",
+                topics: [
+                    "Conceptualization practices",
+                    "Why is withdrawal to be researched?",
+                    "Constituting Research Subject"
+                ]
+            },
+            {
+                title: "Withdrawing Practices",
+                className: "category-withdrawing",
+                topics: [
+                    "Entitled to withdraw?",
+                    "Contacting withdrawal",
+                    "Translation work: from findings to publication"
+                ]
+            }
+        ];
+        const countries = [
+            { label: "Greek case", color: "#0D5EAF", textColor: "#fff" },
+            { label: "Latvian case", color: "#9D2235", textColor: "#fff" },
+            { label: "Belgian case", color: "#FDDA24", textColor: "#000" },
+            { label: "French case", color: "#000091", textColor: "#fff" }
+        ];
+        const sections = ["Letters", "Iconography"];
+        const explorer = document.getElementById("explorer");
+
+        function createDisclosure(className, label) {
+            const disclosure = document.createElement("details");
+            disclosure.className = className;
+
+            const summary = document.createElement("summary");
+            summary.textContent = label;
+            disclosure.append(summary);
+            return disclosure;
+        }
+
+        categories.forEach((category, index) => {
+            const categorySection = document.createElement("section");
+            categorySection.className = `category ${category.className}`;
+
+            if (index > 0) {
+                categorySection.append(document.querySelector(".page-header-wave").cloneNode(true));
+            }
+
+            const categoryHeading = document.createElement("h2");
+            categoryHeading.textContent = category.title;
+            categorySection.append(categoryHeading);
+
+            const categoryDescription = document.createElement("p");
+            categoryDescription.className = "category-description";
+            categorySection.append(categoryDescription);
+
+            const topicList = document.createElement("div");
+            topicList.className = "topic-list";
+
+            category.topics.forEach((topic) => {
+                const topicDisclosure = createDisclosure("topic", "");
+                const topicSummary = topicDisclosure.querySelector("summary");
+                const topicHeading = document.createElement("h3");
+                topicHeading.textContent = topic;
+                topicSummary.append(topicHeading);
+
+                const topicContent = document.createElement("div");
+                topicContent.className = "topic-content";
+
+                countries.forEach((country) => {
+                    const countryDisclosure = createDisclosure("country", country.label);
+                    const countrySummary = countryDisclosure.querySelector("summary");
+                    countrySummary.style.backgroundColor = country.color;
+                    countrySummary.style.color = country.textColor;
+                    const countryContent = document.createElement("div");
+                    countryContent.className = "country-content";
+
+                    sections.forEach((section) => {
+                        const sectionDisclosure = createDisclosure("subsection", section);
+                        if (section === "Iconography") {
+                            const gallery = document.createElement("div");
+                            gallery.className = "iconography-gallery";
+
+                            for (let slot = 1; slot <= 2; slot += 1) {
+                                const entry = document.createElement("figure");
+                                entry.className = "iconography-entry";
+
+                                const imagePlaceholder = document.createElement("div");
+                                imagePlaceholder.className = "image-placeholder";
+                                imagePlaceholder.setAttribute("role", "img");
+                                imagePlaceholder.setAttribute("aria-label", `Empty image slot ${slot}`);
+                                imagePlaceholder.textContent = `Image ${slot}`;
+
+                                const caption = document.createElement("figcaption");
+                                const label = document.createElement("label");
+                                label.textContent = "Description";
+
+                                const description = document.createElement("textarea");
+                                description.setAttribute("aria-label", `Description for image ${slot}`);
+                                label.append(description);
+                                caption.append(label);
+                                entry.append(imagePlaceholder, caption);
+                                gallery.append(entry);
+                            }
+
+                            sectionDisclosure.append(gallery);
+                        } else {
+                            const entry = document.createElement("div");
+                            entry.className = "text-entry";
+
+                            const textarea = document.createElement("textarea");
+                            textarea.placeholder = "Add text here...";
+
+                            entry.append(textarea);
+                            sectionDisclosure.append(entry);
+                        }
+
+                        countryContent.append(sectionDisclosure);
+                    });
+
+                    countryDisclosure.append(countryContent);
+                    topicContent.append(countryDisclosure);
+                });
+
+                topicDisclosure.append(topicContent);
+                topicList.append(topicDisclosure);
+            });
+
+            categorySection.append(topicList);
+            explorer.append(categorySection);
+        });
+    </script>
+</body>
+
+</html>

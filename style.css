@@ -1,0 +1,83 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #cef9fa;
+    margin: 0;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.container {
+    background-color: rgb(182, 251, 201);
+    margin: 60px auto;
+    padding: 40px 25px;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.case-layout {
+    display: grid;
+    grid-template-areas:
+        ". greek ."
+        "latvian center dutch"
+        ". french .";
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: center;
+    justify-items: center;
+    gap: 16px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.case-layout .button {
+    margin-top: 0;
+    font-size: clamp(16px, 3vw, 32px);
+}
+
+.case-greek { grid-area: greek; }
+.case-latvian { grid-area: latvian; }
+.case-center { grid-area: center; margin: 0; text-align: center; }
+.case-dutch { grid-area: dutch; }
+.case-french { grid-area: french; }
+
+h1 {
+    color: #23c0dc;
+    font-size: 36px;
+    text-align: left;
+}
+h2 {
+    color: #054186;
+    font-size: 24px;
+    text-align: left;
+}
+
+h3 {
+    color: #db9119;
+    font-size: 16px;
+    text-align: left;
+}
+
+h4 {
+    color: #131313;
+    font-size: 12px;
+    text-align: left;
+}
+
+p {
+    color: #000000;
+    font-size: 10px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.button {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 14px 25px;
+    background-color: #3ec8de;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.button:hover {
+    background-color: #ffffff;
+}
